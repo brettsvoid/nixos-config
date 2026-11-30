@@ -79,8 +79,8 @@ _: {
       # /Applications/Xcode.app never changes CI. Bump it on purpose, after
       # apps/mobile-e2e/scripts/check-ios-driver.sh passes on the new one.
       xcode = {
-        version = "26.2";
-        build = "17C52";
+        version = "27.2";
+        build = "27B52";
       };
       xcodeApp = "/Applications/Xcode-${xcode.version}.app";
       developerDir = "${xcodeApp}/Contents/Developer";
