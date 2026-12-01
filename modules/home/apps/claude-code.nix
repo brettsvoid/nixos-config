@@ -132,6 +132,35 @@
         printf '%s\n' "$out"
       '';
 
+      # Either line above, with the effort level as a cell before the gauge
+      # and the context's token count after its percentage
+      # (`Opus 5.5  medium  🌕 14% 135k`). total_input_tokens is the last
+      # response's input side (uncached + cache-written + cache-read), the
+      # same count used_percentage is taken from; absent before the first
+      # reply, when there is no gauge and the effort goes last instead.
+      # effort is absent on models without effort support.
+      statusLineScript = pkgs.writeShellScript "claude-code-statusline-tokens" ''
+        input="$(cat)"
+        {
+          IFS= read -r effort
+          IFS= read -r tokens
+        } < <(${jq} -r '(.effort.level // ""),
+          (.context_window.total_input_tokens // ""
+            | if . == "" then . elif . >= 1000 then "\(. / 1000 | round)k" else tostring end)' <<<"$input")
+        printf '%s' "$input" \
+          | ${if hasWorktrunk then "wt list statusline --format=claude-code" else modelAndGauge} \
+          | ${lib.getExe pkgs.gawk} -v e="$effort" -v t="$tokens" '
+              NR == 1 {
+                if (e != "") {
+                  # The gauge cell, `<moon> <pct>%`, is last; cells are joined by two spaces.
+                  if (match($0, /  [^ ]+ -?[0-9]+%$/)) $0 = substr($0, 1, RSTART - 1) "  " e substr($0, RSTART)
+                  else $0 = $0 "  " e
+                }
+                if (t != "") $0 = $0 " " t
+              }
+              1'
+      '';
+
       # ─── settings.json ────────────────────────────────────────────────
       # Not `programs.claude-code.settings`: that symlinks in a read-only
       # store file, and Claude Code saves settings by writing a temp file
@@ -175,7 +204,7 @@
         # line, so those hosts get modelAndGauge above.
         statusLine = {
           type = "command";
-          command = if hasWorktrunk then "wt list statusline --format=claude-code" else "${modelAndGauge}";
+          command = "${statusLineScript}";
         };
 
         # Declared so a fresh machine comes up with these plugins on. The
