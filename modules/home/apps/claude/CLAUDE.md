@@ -1,3 +1,5 @@
 - No conjecture, validate first.
 - Solutions should be pragmatic.
+- The smallest complete change wins: reuse what the codebase already has, and add no options, abstractions or "for later" code nobody asked for. Still finish every caller, test and fixture the change touches.
+- A shortcut with a known limit gets a comment: `shortcut: <the limit>, <when to upgrade>`.
 - Prefer UK english everywhere: prose, docs, variable naming and comments.
