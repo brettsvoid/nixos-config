@@ -195,6 +195,7 @@
             "CronCreate"
             "CronDelete"
             "CronList"
+            "Read(~/.ssh/**)"
           ];
           defaultMode = "auto";
         };
