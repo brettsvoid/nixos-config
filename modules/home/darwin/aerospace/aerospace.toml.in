@@ -60,20 +60,24 @@ outer.bottom = @outerGap@
 # Sequence numbers (1, 2, left to right) follow position instead, but
 # reshuffle when a display is added on the left.
 #
+# A host can swap both patterns for monitor names (a case-insensitive regex
+# substring) via `local.aerospace.workspaceMonitors`; the fallback to main
+# still applies, so with only the laptop screen all ten share it.
+#
 # Side effects: alt-6..0 focus the other display rather than switching this
 # one (`summon-workspace N` pulls a workspace here instead), and
 # `move-workspace-to-monitor` has no effect on these workspaces.
 [workspace-to-monitor-force-assignment]
-1 = 'main'
-2 = 'main'
-3 = 'main'
-4 = 'main'
-5 = 'main'
-6 = 'secondary'
-7 = 'secondary'
-8 = 'secondary'
-9 = 'secondary'
-0 = 'secondary'
+1 = '@firstMonitor@'
+2 = '@firstMonitor@'
+3 = '@firstMonitor@'
+4 = '@firstMonitor@'
+5 = '@firstMonitor@'
+6 = '@secondMonitor@'
+7 = '@secondMonitor@'
+8 = '@secondMonitor@'
+9 = '@secondMonitor@'
+0 = '@secondMonitor@'
 
 # ─── Workspace assignment (per machine) ────────────────────────────────────
 # AeroSpace doesn't remember window placement across restarts; these rules

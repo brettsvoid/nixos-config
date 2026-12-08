@@ -49,6 +49,8 @@ in
         innerGap = toString geom.innerGap;
         outerGap = toString geom.outerGap;
         inherit windowRules;
+        firstMonitor = config.local.aerospace.workspaceMonitors.first;
+        secondMonitor = config.local.aerospace.workspaceMonitors.second;
       };
     in
     {
@@ -91,6 +93,21 @@ in
           already open. Apply them to the current session with
           `aerospace run-callback --for-every-window on-window-detected`.
         '';
+      };
+
+      options.local.aerospace.workspaceMonitors = {
+        first = lib.mkOption {
+          type = lib.types.str;
+          default = "main";
+          example = "odyssey";
+          description = "AeroSpace monitor pattern for workspaces 1–5.";
+        };
+        second = lib.mkOption {
+          type = lib.types.str;
+          default = "secondary";
+          example = "built-in";
+          description = "AeroSpace monitor pattern for workspaces 6–0.";
+        };
       };
 
       config.xdg.configFile."aerospace".source = pkgs.linkFarm "aerospace-config" [

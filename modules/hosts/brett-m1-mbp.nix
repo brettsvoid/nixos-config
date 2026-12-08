@@ -204,11 +204,18 @@ in
               # This end sends programme audio for the headset, not a mic.
               sonobus.sendChannels = "stereo";
 
+              # 1–5 on the Samsung (Odyssey G5), 6–0 on the laptop screen.
+              # Without the Samsung, 1–5 fall back to main, the laptop screen.
+              aerospace.workspaceMonitors = {
+                first = "odyssey";
+                second = "built-in";
+              };
+
               # ─── Workspace assignment (this machine only) ──────────────
               # appId must match the bundle ID exactly; Tyto, a Chrome PWA, has
-              # its own. 8, 9 and 0 are force-assigned to the secondary display
-              # in aerospace.toml.in, so SonoBus, Spotify and Obsidian follow
-              # the external monitor when one is attached.
+              # its own. 8, 9 and 0 are force-assigned to the laptop screen
+              # (workspaceMonitors above), so SonoBus, Spotify and Obsidian
+              # stay there.
               aerospace.windowAssignments = [
                 {
                   appId = "com.google.Chrome.app.fiegnlgmbkhlmacibejnbdmickgdeojg"; # Tyto
