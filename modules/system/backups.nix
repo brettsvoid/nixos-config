@@ -21,8 +21,11 @@ let
   endpoint = "s3.us-west-002.backblazeb2.com";
   repository = host: "s3:https://${endpoint}/${bucket}/${host}";
 
-  # The last day hourly, then 7 dailies, 4 weeklies and 6 monthlies.
+  # The last day hourly, then 7 dailies, 4 weeklies and 6 monthlies. Grouped
+  # by host alone: restic groups by host and paths by default, so a change to
+  # backups.paths would leave the older snapshots in a group never pruned.
   keep = [
+    "--group-by host"
     "--keep-hourly 24"
     "--keep-daily 7"
     "--keep-weekly 4"

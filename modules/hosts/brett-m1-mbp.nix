@@ -36,6 +36,14 @@ in
 
         nixpkgs.hostPlatform = "aarch64-darwin";
 
+        # ─── Backups ───────────────────────────────────────────────────
+        # Home, plus the system-wide preferences and keychains.
+        backups.paths = [
+          "/Users/${username}"
+          "/Library/Preferences"
+          "/Library/Keychains"
+        ];
+
         # ─── Mouse ─────────────────────────────────────────────────────
         # No pointer acceleration, set the way System Settings' own toggle
         # (Mouse > Advanced > Pointer acceleration) sets it. Replaces the
