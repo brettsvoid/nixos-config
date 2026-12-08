@@ -2,7 +2,8 @@
 # (restic's docs advise it over the native b2: backend). Each host gets its
 # own repo under one bucket, so prunes never contend for locks. Hosts opt in
 # by importing `backups`, and list what to back up in `backups.paths` (the
-# home folder by default). Leave out what Nix rebuilds anyway.
+# home folder by default, and on the Macs also the system-wide preferences
+# and keychains). Leave out what Nix rebuilds anyway.
 #
 # Needs two agenix secrets in nix-secrets, encrypted to every opted-in host:
 #   restic-b2-env.age    AWS_ACCESS_KEY_ID=… and AWS_SECRET_ACCESS_KEY=… lines
@@ -148,10 +149,10 @@ let
   ];
 
   pathsOption =
-    lib: home:
+    lib: default:
     lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      default = [ home ];
+      inherit default;
       description = "Absolute paths this host backs up to B2.";
     };
 
@@ -173,7 +174,7 @@ in
       home = "/home/${flake.lib.username}";
     in
     {
-      options.backups.paths = pathsOption lib home;
+      options.backups.paths = pathsOption lib [ home ];
 
       config.age.secrets = secrets inputs;
 
@@ -270,7 +271,11 @@ in
       launcherPath = "/usr/local/libexec/restic-b2-launcher";
     in
     {
-      options.backups.paths = pathsOption lib home;
+      options.backups.paths = pathsOption lib [
+        home
+        "/Library/Preferences"
+        "/Library/Keychains"
+      ];
 
       config = {
         age.secrets = secrets inputs;
