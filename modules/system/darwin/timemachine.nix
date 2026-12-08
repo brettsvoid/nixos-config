@@ -1,5 +1,5 @@
-# Disable Time Machine. Neither Mac has a destination configured (the MBP
-# backs up with Arq, the mini with Borg), so it only wakes `backupd` to
+# Disable Time Machine. Neither Mac has a destination configured (both back
+# up to B2 with restic, see backups.nix), so it only wakes `backupd` to
 # poll. nix-darwin has no Time Machine option, hence the activation script;
 # it does nothing once AutoBackup is 0.
 #
