@@ -180,6 +180,7 @@ in
               apps-zed
               apps-vscode
               apps-claude-code
+              apps-agent-home
               apps-sesh
               apps-tmuxinator
               apps-fnm
@@ -200,6 +201,9 @@ in
             local = {
               wallpaper.default = "chisato_petals_of_silence_4k.jpg";
               edgebar.scheme = "scheme-tonal-spot";
+
+              # Personal machine: sync ~/agent-home (see apps/agent-home.nix).
+              agentHome.enable = true;
 
               # This end sends programme audio for the headset, not a mic.
               sonobus.sendChannels = "stereo";

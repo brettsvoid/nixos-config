@@ -369,8 +369,9 @@
           package = null;
 
           # ~/.claude/CLAUDE.md — the global instruction file, prepended to
-          # every session on every project.
-          context = ./claude/CLAUDE.md;
+          # every session on every project. Read in as text, not passed as a
+          # path, so other modules can append lines (apps-agent-home does).
+          context = builtins.readFile ./claude/CLAUDE.md;
 
           # ~/.claude/skills/. Each skill is linked recursively, so the
           # directory and the skill folders stay real and writable (only the

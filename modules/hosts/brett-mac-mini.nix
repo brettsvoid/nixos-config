@@ -156,6 +156,8 @@ in
               apps-comma
               apps-worktrunk
               apps-claude-code
+              # Imported but left off: a work machine never gets agent-home.
+              apps-agent-home
               apps-sesh
               apps-fnm
               apps-lspmux

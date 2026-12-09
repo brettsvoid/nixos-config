@@ -241,6 +241,7 @@ in
                 apps-worktrunk
                 apps-fnm
                 apps-claude-code
+                apps-agent-home
                 apps-rea
                 apps-comfyui
                 apps-keymapp
@@ -258,6 +259,9 @@ in
               # The custom shell is the session's shell; Caelestia stays installed
               # until the migration is done (.scratch/custom-shell/issues/22).
               local.customShell.atLogin = true;
+
+              # Personal machine: sync ~/agent-home (see apps/agent-home.nix).
+              local.agentHome.enable = true;
 
               # XDG profile path from the start: this home has no ~/.mozilla to
               # migrate (unlike the laptop, see docs/TODO.md), and

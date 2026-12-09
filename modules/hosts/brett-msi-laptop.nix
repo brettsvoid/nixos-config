@@ -148,6 +148,7 @@ in
                 apps-worktrunk
                 apps-fnm
                 apps-claude-code
+                apps-agent-home
                 apps-rea
                 profile-base
                 profile-code
@@ -157,6 +158,9 @@ in
                 inherit username;
                 homeDirectory = "/home/brett";
               };
+
+              # Personal machine: sync ~/agent-home (see apps/agent-home.nix).
+              local.agentHome.enable = true;
 
               wayland.windowManager.hyprland = {
                 settings = {
