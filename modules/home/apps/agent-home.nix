@@ -7,7 +7,10 @@
 #     timer elsewhere). Agent-neutral: it runs whether or not an agent does.
 #   - ~/.claude/skills/<name> linked to the repo's skills, out of the store,
 #     so an edit there needs no rebuild.
-#   - An import of the repo's wiki/me.md at the end of the global CLAUDE.md.
+#   - An import of me.md, from the Wiki/ folder of the Obsidian vault, at the
+#     end of the global CLAUDE.md. A host without the vault skips it quietly.
+#   - On macOS, bin/sync also commits and pushes the Obsidian vault every 5
+#     minutes. Syncthing moves the vault between devices; git runs on the Mac.
 #   - A Claude Code SessionStart hook that, while ~/agent-home is missing,
 #     tells Claude to walk through the clone and the rest of the setup.
 #
@@ -25,7 +28,7 @@ _: {
       cfg = config.local.agentHome;
       repo = "${config.home.homeDirectory}/agent-home";
 
-      # bin/sync calls git (and ssh through it), hostname, date, tr and xargs.
+      # bin/sync calls git (and ssh through it), hostname, date and tr.
       # macOS takes ssh and hostname from /usr/bin: nixpkgs' ssh rejects the
       # Apple-only `UseKeychain` in ~/.ssh/config.local, and its darwin
       # hostname drags ~280 MiB of bootstrap tools into the closure.
@@ -33,7 +36,6 @@ _: {
         [
           pkgs.git
           pkgs.coreutils
-          pkgs.findutils
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           pkgs.openssh
@@ -98,7 +100,7 @@ _: {
       '';
     in
     {
-      options.local.agentHome.enable = lib.mkEnableOption "the agent-home sync timer, skill links and wiki/me.md import";
+      options.local.agentHome.enable = lib.mkEnableOption "the agent-home sync timer, skill links and me.md import";
 
       config = lib.mkIf cfg.enable (
         lib.mkMerge [
@@ -121,9 +123,10 @@ _: {
               $DRY_RUN_CMD ${addSetupHook}
             '';
 
-            # Appended to the CLAUDE.md that apps-claude-code declares.
+            # Appended to the CLAUDE.md that apps-claude-code declares. The
+            # space must be escaped, or Claude Code skips the import.
             programs.claude-code.context = lib.mkAfter ''
-              @~/agent-home/wiki/me.md
+              @~/Documents/Obsidian\ Vault/Wiki/me.md
             '';
           }
 
@@ -138,6 +141,24 @@ _: {
                 ProcessType = "Background";
                 StandardOutPath = "${config.home.homeDirectory}/Library/Logs/agent-home-sync.log";
                 StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/agent-home-sync.log";
+              };
+            };
+
+            # shortcut: the vault's git lives on the MacBook only, the one Mac
+            # with this switch on; give it its own switch if another Mac gets it.
+            launchd.agents.obsidian-vault-sync = {
+              enable = true;
+              config = {
+                ProgramArguments = [
+                  "${repo}/bin/sync"
+                  "${config.home.homeDirectory}/Documents/Obsidian Vault"
+                ];
+                EnvironmentVariables.PATH = "${path}:/usr/bin:/bin";
+                StartInterval = 300;
+                RunAtLoad = true;
+                ProcessType = "Background";
+                StandardOutPath = "${config.home.homeDirectory}/Library/Logs/obsidian-vault-sync.log";
+                StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/obsidian-vault-sync.log";
               };
             };
           })
