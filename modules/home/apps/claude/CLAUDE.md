@@ -3,3 +3,4 @@
 - The smallest complete change wins: reuse what the codebase already has, and add no options, abstractions or "for later" code nobody asked for. Still finish every caller, test and fixture the change touches.
 - A shortcut with a known limit gets a comment: `shortcut: <the limit>, <when to upgrade>`.
 - Prefer UK english everywhere: prose, docs, variable naming and comments.
+- Never put a token, key or other secret in a URL (query string or path). URLs are logged by proxies, CDNs such as Cloudflare, ISPs and browsers, and leak through history and referrers. Send secrets in a header or the request body. An exception needs a very good reason and Brett's explicit approval first.
