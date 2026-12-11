@@ -7,10 +7,10 @@ pattern](https://github.com/mightyiam/dendritic) (flake-parts + import-tree).
 
 | Host | Platform | Profiles | Status |
 |---|---|---|---|
+| `brett-desktop` | NixOS (x86_64-linux, Hyprland, NVIDIA, greetd) | base, code, gaming | active |
 | `brett-msi-laptop` | NixOS (x86_64-linux, Hyprland, NVIDIA, greetd) | base, code, gaming | active |
 | `brett-m1-mbp` | nix-darwin (aarch64-darwin, AeroSpace) | base, code, work | active |
-| `brett-mac-mini` | nix-darwin (aarch64-darwin, AeroSpace) | base, code, work | config landed, first switch pending |
-| `brett-main-desktop` | NixOS (x86_64-linux) | base, code, gaming, art | planned (Phase E) |
+| `brett-mac-mini` | nix-darwin (aarch64-darwin, AeroSpace) | base, code, work | active (work machine) |
 | `server-pi` | NixOS (aarch64-linux, headless, colmena-deployed) | base, server | planned (Phase F) |
 
 ## Layout
@@ -83,6 +83,7 @@ The devShell installs the pre-commit hooks on first entry. Hooks:
 - `gitleaks` — secret scanner
 - `detect-private-keys` — blocks SSH/PGP private keys
 - `nixfmt-rfc-style` — formatter
+- `statix`, `deadnix` — Nix lints (not on `hardware/`)
 - `check-added-large-files`, `end-of-file-fixer`, `trim-trailing-whitespace`
 
 `nix flake check` runs the full hook set. GitHub Actions runs it again on every

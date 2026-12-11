@@ -397,7 +397,9 @@ General improvements beyond the brief:
    plugin, dead imports, the `hex_to_rgba` panic). Consider a `treefmt` covering Rust/TS
    too, not just nixfmt.
 
-4. **The agenix architecture is documented but load-bearing on nothing** (S/M4). Every
+4. **The agenix architecture is documented but load-bearing on nothing** (S/M4). *(Since
+   then agenix carries the restic backup secrets and the Context7 key; the `~/.env_vars`
+   point below still stands.)* Every
    `nix flake update` needs GitHub SSH auth for the `secrets` input, while the real
    `BWS_ACCESS_TOKEN` sits plaintext (0600) in `~/.env_vars`, readable by any process
    running as you. Either finish the "Phase G" migration (move that one token into agenix

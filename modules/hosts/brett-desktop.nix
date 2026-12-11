@@ -1,7 +1,7 @@
 # MSI MAG Z590 Tomahawk WiFi desktop: i7-11700K, RTX 3080 Ti, btrfs root on
 # a Crucial P1 NVMe. Dual-boots Windows from a second NVMe. Hyprland with
-# Caelestia (`toggle-shell` swaps in ambxst or the custom shell), plus the
-# gaming profile.
+# the custom shell at login (`toggle-shell` swaps in Caelestia or ambxst),
+# plus the gaming profile.
 { config, inputs, ... }:
 let
   username = config.flake.lib.username;

@@ -7,8 +7,8 @@ from wherever the repo was last edited. Delete an entry once it is done.
 
 ## Remove the stale Claude Code notify hook (brett-m1-mbp only)
 
-**Do this on the MacBook.** The Mac mini is already done. The MSI laptop does
-not import `apps-claude-code`.
+**Do this on the MacBook.** The Mac mini is already done. The MSI laptop and
+brett-desktop also import `apps-claude-code`: check them too.
 
 ### Why
 

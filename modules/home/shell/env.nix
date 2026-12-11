@@ -20,8 +20,7 @@ _: {
         PNPM_HOME = "$HOME/Library/pnpm";
       };
 
-      # ~/.env_vars: plaintext, mode 600, exports BWS_ACCESS_TOKEN and a few
-      # API keys. Source it from .zshenv, not .zshrc: local.zsh only installs
+      # ~/.env_vars: plaintext, mode 600, exports only BWS_ACCESS_TOKEN. Source it from .zshenv, not .zshrc: local.zsh only installs
       # its secret loader if BWS_ACCESS_TOKEN is already set, and otherwise
       # no secret ever loads.
       #

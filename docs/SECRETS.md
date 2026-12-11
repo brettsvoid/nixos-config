@@ -27,8 +27,10 @@ brettsvoid/nixos-config (PUBLIC)              brettsvoid/nix-secrets (PRIVATE)
 │                                              ├── service-b-token.age
 ├── modules/                                  ├── service-c-token.age
 │   ├── flake/agenix.nix                      ├── host-ssh-key.age
-│   └── system/{nixos,darwin}/                ├── service-d-cert.age
-│       (per-host secret references)          └── ...  (nothing visible to the public)
+│   ├── hosts/*.nix                           ├── service-d-cert.age
+│   │   (per-host secret references)          └── ...  (nothing visible to the public)
+│   └── system/backups.nix
+│       (restic secrets, every backed-up host)
 │
 └── docs/SECRETS.md
 ```

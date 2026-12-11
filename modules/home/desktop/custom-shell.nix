@@ -1,6 +1,6 @@
 # Custom Quickshell-based bar with matugen-generated theme. Coexists with
-# ambxst (the prior bar) and, where desktop-caelestia is imported, the
-# Caelestia trial; `toggle-shell` switches between them.
+# ambxst (the prior bar) and, where desktop-caelestia is imported, Caelestia;
+# `toggle-shell` switches between them.
 { inputs, config, ... }:
 let
   inherit (config.flake.lib) hypr repoDir liveHyprland;
@@ -253,7 +253,7 @@ in
         fi
         ${compileShaders "$SHELL_DIR"}
         echo "Starting quickshell from $SHELL_DIR (Ctrl+C to stop)"
-        echo "Runs ON TOP of ambxst -- nothing killed."
+        echo "Runs ON TOP of the running shell -- nothing killed."
         ${liveHyprland pkgs}
         ${qsEnv}
         qs_env
